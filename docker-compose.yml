@@ -1,0 +1,12 @@
+services:
+  personal_voice_agent:
+    build: .
+    container_name: personal_ai_agent
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
