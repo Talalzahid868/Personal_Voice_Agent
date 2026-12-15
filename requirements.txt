@@ -4,6 +4,7 @@ langchain-core
 langchain-community
 langchain-google-genai
 langchain-text-splitters
+langchain-huggingface
 google-genai
 sentence-transformers
 faiss-cpu

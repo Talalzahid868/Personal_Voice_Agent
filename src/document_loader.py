@@ -9,7 +9,7 @@ def load_documents(folder_path="data"):
     documents=[]
     folder=Path(folder_path)
     if not folder.exists():
-        raise FilenotFoundError(f"Folder not found: {folder_path}")
+        raise FileNotFoundError(f"Folder not found: {folder_path}")
     for file_path in folder.rglob("*"):
         if not file_path.is_file():
             continue
@@ -18,18 +18,18 @@ def load_documents(folder_path="data"):
             if suffix==".pdf":
                 loader=PyPDFLoader(str(file_path))
                 loaded_docs=loader.load()
-                for doc in loader_docs:
+                for doc in loaded_docs:
                     doc.metadata["source"]=str(file_path)
                 documents.extend(loaded_docs)
             elif suffix in [".txt",".md"]:
                 loader=TextLoader(str(file_path),encoding="utf-8")
                 loaded_docs=loader.load()
-                for doc in loader_docs:
+                for doc in loaded_docs:
                     doc.metadata["source"]=str(file_path)
                 documents.extend(loaded_docs)
             elif suffix==".docx":
                 docx=DocxDocument(str(file_path))
-                text="\n".join(paragraph.text for paragraph in docx.paragraph if paragraph.text.strip())
+                text="\n".join(paragraph.text for paragraph in docx.paragraphs if paragraph.text.strip())
                 if text.strip():
                     documents.append(Document(page_content=text,metadata={"source":str(file_path)}))
             elif suffix==".json":
